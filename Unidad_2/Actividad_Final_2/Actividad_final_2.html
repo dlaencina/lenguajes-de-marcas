@@ -2,7 +2,7 @@
 <html lang="es">                                 <!-- raíz de la página; lang = idioma del contenido -->
 <head>                                           <!-- datos de la página que no se ven -->
     <meta charset="UTF-8">                       <!-- codificación: permite tildes y ñ -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- ajusta la página al ancho del móvil -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Actividad Final 2</title>             <!-- texto de la pestaña del navegador -->
     <link rel="stylesheet" href="estilo.css">    <!-- enlaza la hoja de estilos externa -->
 </head>
@@ -29,40 +29,41 @@
         </nav>
 
         <!-- SECCIÓN INICIO: destino del enlace #inicio -->
-        <section id="inicio">
+        <section id="inicio" class="a1">
             <h2>Bienvenidos</h2>                          <!-- título de sección -->
             <p>Somos un grupo de amigos que sale a caminar cada fin de semana. Hay rutas para todos los niveles, y nadie se queda atrás.</p>
         </section>
 
         <!-- SECCIÓN RUTAS: 3 tarjetas que irán en fila (inline-block) -->
-        <section id="rutas">
+        <section id="rutas" class="a2">
             <h2>Próximas rutas</h2>
+            <div class="cont_tarjeta">
+                <article class="tarjeta">                     <!-- tarjeta: contenido independiente -->
+                    <div class="foto verde"></div>            <!-- div vacío de color que hace de foto -->
+                    <span class="nivel">Fácil</span>          <!-- pastilla naranja de la esquina (absolute) -->
+                    <h3>Sendero del Pinar</h3>                <!-- título de la tarjeta -->
+                    <p>6 km por pista forestal sombreada. Ideal para ir en familia.</p>
+                </article>
 
-            <article class="tarjeta">                     <!-- tarjeta: contenido independiente -->
-                <div class="foto verde"></div>            <!-- div vacío de color que hace de foto -->
-                <span class="nivel">Fácil</span>          <!-- pastilla naranja de la esquina (absolute) -->
-                <h3>Sendero del Pinar</h3>                <!-- título de la tarjeta -->
-                <p>6 km por pista forestal sombreada. Ideal para ir en familia.</p>
-            </article>
+                <!-- dos clases: "tarjeta" (estilo común) + "central" (sube 12px y lleva sombra) -->
+                <article class="tarjeta central">
+                    <div class="foto azul"></div>
+                    <span class="nivel">Media</span>
+                    <h3>Cresta del Mirador</h3>
+                    <p>11 km con 400 m de desnivel y vistas a toda la sierra.</p>
+                </article>
 
-            <!-- dos clases: "tarjeta" (estilo común) + "central" (sube 12px y lleva sombra) -->
-            <article class="tarjeta central">
-                <div class="foto azul"></div>
-                <span class="nivel">Media</span>
-                <h3>Cresta del Mirador</h3>
-                <p>11 km con 400 m de desnivel y vistas a toda la sierra.</p>
-            </article>
-
-            <article class="tarjeta">
-                <div class="foto ocre"></div>
-                <span class="nivel">Difícil</span>
-                <h3>Barranco Hondo</h3>
-                <p>15 km de recorrido exigente con algún paso de manos.</p>
-            </article>
+                <article class="tarjeta">
+                    <div class="foto ocre"></div>
+                    <span class="nivel">Difícil</span>
+                    <h3>Barranco Hondo</h3>
+                    <p>15 km de recorrido exigente con algún paso de manos.</p>
+                </article>
+            </div>
         </section>
 
         <!-- SECCIÓN GALERÍA -->
-        <section id="galeria">
+        <section id="galeria" class="a3">
             <h2>Galería</h2>
             <!-- caja de referencia (relative) de las 3 fotos -->
             <div class="galeria">
@@ -80,7 +81,7 @@
         </section>
 
         <!-- SECCIÓN OPINIONES -->
-        <section id="opiniones">
+        <section id="opiniones" class="a4">
             <h2>Opiniones</h2>
             <!-- caja de 170px con scroll -->
             <div class="opiniones">
@@ -95,7 +96,7 @@
         </section>
 
         <!-- PIE de la página (position: static) -->
-        <footer>
+        <footer class="a5">
             <p>© 2026. David Laencina López.</p>
         </footer>
 

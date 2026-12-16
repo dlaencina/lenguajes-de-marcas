@@ -7,10 +7,22 @@ body {
 }
 
 .contenedor {
-    width: 960px;
+    max-width: 960px;
     margin: 0 auto;
     background-color: white;
+    display:grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+    "cabecera"
+    "menu"
+    "bienvenido"
+    "rutas"
+    "galeria"
+    "opiniones"
+    "pie"
 }
+
+
 
 /* ===== Colores de fotos ===== */
 .verde { background-color: #8fb996; }
@@ -22,25 +34,32 @@ header {
     background-color: #2f5d46;
     color: white;
     text-align: center;
-    padding: 30px;
-    position: relative;             /* referencia del sello */
+    padding: 30px 84px;
+    position: relative; 
+    grid-area: cabecera;
 }
 
-header h1 { margin: 0 0 8px; }
+header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+}
 header p  { margin: 0; }
 
 .sello {
     position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 84px;
-    height: 84px;
+    top: 12px;
+    right: 12px;
+    width: 64px;
+    height: 64px;
     box-sizing: border-box;
-    padding-top: 24px;
     border-radius: 50%;
     background-color: #f08a24;
-    font-size: 13px;
+    font-size: 11px;
     font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
 /* ===== 1. MENÚ → sticky ===== */
@@ -48,15 +67,16 @@ nav {
     background-color: #2f5d46;
     text-align: center;
     border-top: 1px solid white;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    grid-area: menu;
 }
 
 nav ul {
+    display:flex;
+    justify-content: center;
     list-style: none;
     margin: 0;
     padding: 12px;
+    flex-direction: column;
 }
 
 nav li {
@@ -67,6 +87,8 @@ nav li {
 nav a {
     color: white;
     text-decoration: none;
+    display:block;
+    padding: 10px 0;
 }
 
 nav a:hover {
@@ -76,6 +98,7 @@ nav a:hover {
 /* ===== Secciones ===== */
 section {
     padding: 10px 20px 30px;
+
 }
 
 h2 {
@@ -84,10 +107,6 @@ h2 {
 
 /* ===== 3. TARJETAS Y ETIQUETA → relative + absolute ===== */
 .tarjeta {
-    display: inline-block;
-    vertical-align: top;
-    width: 270px;
-    margin: 0 10px;
     border: 1px solid #ddd;
     border-radius: 8px;
     background-color: white;
@@ -116,34 +135,17 @@ h2 {
     border-radius: 999px;
 }
 
-/* ===== 4. TARJETA CENTRAL → relative + top ===== */
-.central {
-    top: -12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-}
-
-/* ===== 5. GALERÍA → relative + absolute + z-index ===== */
-.galeria {
-    position: relative;
-    height: 300px;
-}
-
 .polaroid {
-    position: absolute;
-    width: 280px;
-    height: 210px;
+    aspect-ratio: 4 / 3;
+    position: relative;
     border: 6px solid white;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    z-index: 1;
 }
 
-.izquierda { left: 30px;  top: 10px; }
-.centro    { left: 250px; top: 60px; z-index: 2; }
-.derecha   { left: 470px; top: 10px; }
 
-.polaroid:hover {
-    z-index: 3;
-}
+.galeria{display: grid;
+     grid-template-columns: 1fr;
+      gap: 16px}
 
 .pie {
     position: absolute;
@@ -165,6 +167,7 @@ h2 {
     border-radius: 6px;
     background-color: #f5f7f5;
     padding: 0 15px;
+    grid-area: opiniones;
 }
 
 .opiniones article {
@@ -191,4 +194,71 @@ footer {
     position: static;
     text-align: center;
     padding: 20px;
+}
+#rutas{grid-area:rutas}
+#galeria{grid-area:galeria}
+#opiniones{grid-area:opiniones}
+footer{grid-area: pie;}
+#inicio{grid-area:bienvenido}
+.cont_tarjeta{
+display: grid;
+grid-template-columns: 1fr;
+gap: 16px;
+}
+
+@media (min-width: 768px) {
+
+    nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    nav ul {
+        flex-direction: row;
+        gap: 40px;
+    }
+
+        .sello {
+        top: 16px;
+        right: 16px;
+        width: 84px;
+        height: 84px;
+        font-size: 13px;
+    }
+
+    header {
+        padding: 30px 116px;
+    }
+
+        .cont_tarjeta {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+
+    .cont_tarjeta {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .central {
+        top: -12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .galeria {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (hover: hover) {
+    .polaroid:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
 }

@@ -1,0 +1,1 @@
+1. **Contenedor** · A 360 px aparece scroll horizontal y todo se ve partido · porque `.contenedor` tiene `width: 960px` fijo, más ancho que la pantalla.

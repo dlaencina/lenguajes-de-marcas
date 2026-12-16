@@ -1,26 +1,40 @@
 /* ===== Base: tema oscuro ===== */
 body {
-    margin: 0;                        /* quita el margen blanco que pone el navegador */
-    background-color: #12121a;        /* fondo casi negro */
-    color: #eeeeee;                   /* texto claro */
-    font-family: Arial, sans-serif;   /* fuente sans-serif con respaldo */
+    margin: 0;                       
+    background-color: #12121a;       
+    color: #eeeeee;                   
+    font-family: Arial, sans-serif;
 }
 
 /* ===== 1. Menú lateral → fixed ===== */
 nav {
-    position: fixed;                  /* pegado a la ventana, no se mueve con el scroll */
-    top: 0;                           /* desde arriba del todo… */
-    bottom: 0;                        /* …hasta abajo del todo = toda la altura */
-    left: 0;                          /* pegado a la izquierda */
-    width: 200px;
-    background-color: #0b0b10;        /* algo más oscuro que la página */
+    top: 0; 
+    bottom: 0; 
+    left: 0; 
+    background-color: #0b0b10; 
     padding: 20px;
-    box-sizing: border-box;           /* el padding cuenta dentro de los 200px */
+    grid-area:menu;
+    display:flex;
+    flex-direction: column;
+
 }
 
 main {
-    margin-left: 200px;               /* deja libre el sitio del menú: así no queda tapado */
+    display:grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-areas: 
+    "menu portada"
+    "menu horario"
+    "menu cartel"
+    "menu faq"
+    "menu footer";
 }
+
+#inicio{grid-area:portada;}
+#programa{grid-area:horario;}
+#artistas{grid-area:cartel;}
+#info{grida-area:faq;}
+footer{grid-area:footer;}
 
 .logo {
     color: #ff4f81;                   /* rosa de acento */
@@ -30,8 +44,9 @@ main {
 
 nav ul {
     list-style: none;                 /* sin viñetas */
-    margin: 30px 0 0;
     padding: 0;
+    display:flex;
+    flex-direction: column;
 }
 
 nav li {
@@ -52,6 +67,8 @@ header {
     position: relative;               /* referencia para colocar .portada */
     height: 300px;                    /* bloque de 300px de alto */
     background-color: #2a1a4a;        /* morado oscuro */
+    display:flex;
+    flex-direction: column;
 }
 
 .portada {
@@ -130,6 +147,9 @@ h2 {
 /* ===== 5. Artistas → píldoras con inline-block ===== */
 .cartel {
     padding: 30px;
+    display:flex;
+    justify-content: center;
+
 }
 
 .cartel span {
